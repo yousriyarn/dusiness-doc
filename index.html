@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Subscription & Billing System - Business Proposal</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #2c3e50;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 0;
+      }
+
+      .document {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .cover-page {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 100px 60px;
+        text-align: center;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cover-page h1 {
+        font-size: 3.5em;
+        margin-bottom: 30px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .cover-page .subtitle {
+        font-size: 1.8em;
+        margin-bottom: 40px;
+        font-weight: 300;
+        opacity: 0.95;
+      }
+
+      .cover-page .tagline {
+        font-size: 1.3em;
+        margin-bottom: 60px;
+        font-style: italic;
+        opacity: 0.9;
+      }
+
+      .cover-page .meta {
+        margin-top: 80px;
+        font-size: 1.1em;
+        opacity: 0.8;
+      }
+
+      .cover-page .meta p {
+        margin: 10px 0;
+      }
+
+      .content-section {
+        padding: 60px;
+      }
+
+      .executive-summary {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 60px;
+      }
+
+      h2 {
+        color: #667eea;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+      }
+
+      h3 {
+        color: #764ba2;
+        font-size: 1.8em;
+        margin-top: 40px;
+        margin-bottom: 20px;
+      }
+
+      h4 {
+        color: #2c3e50;
+        font-size: 1.3em;
+        margin-top: 25px;
+        margin-bottom: 15px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        font-size: 1.05em;
+        line-height: 1.8;
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+        border-left: 5px solid #00bcd4;
+        padding: 30px;
+        margin: 30px 0;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .value-box {
+        background: linear-gradient(135deg, #fff9e6 0%, #ffe5b4 100%);
+        border-left: 5px solid #ffc107;
+        padding: 30px;
+        margin: 30px 0;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .benefit-box {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        border-left: 5px solid #4caf50;
+        padding: 30px;
+        margin: 30px 0;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin: 30px 0;
+      }
+
+      .feature-card {
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .feature-card .icon {
+        font-size: 3em;
+        margin-bottom: 20px;
+        color: #667eea;
+      }
+
+      .feature-card h4 {
+        margin-top: 0;
+        color: #667eea;
+        font-size: 1.4em;
+      }
+
+      .feature-card ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .feature-card li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .feature-card li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #4caf50;
+        font-weight: bold;
+      }
+
+      .pricing-table {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .pricing-card:hover {
+        transform: scale(1.05);
+      }
+
+      .pricing-card.featured {
+        border: 3px solid #667eea;
+        transform: scale(1.05);
+      }
+
+      .pricing-header {
+        padding: 30px;
+        text-align: center;
+        color: white;
+      }
+
+      .pricing-card.essential .pricing-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .pricing-card.pro .pricing-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .pricing-card.enterprise .pricing-header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      .pricing-header h3 {
+        margin: 0;
+        color: white;
+        font-size: 2em;
+      }
+
+      .pricing-header .price {
+        font-size: 3em;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+
+      .pricing-header .period {
+        font-size: 1em;
+        opacity: 0.9;
+      }
+
+      .pricing-body {
+        padding: 30px;
+      }
+
+      .pricing-body ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .pricing-body li {
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      .pricing-body li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #4caf50;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 40px 0;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .comparison-table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .comparison-table th {
+        padding: 20px;
+        text-align: left;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+
+      .comparison-table td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+
+      .comparison-table .check {
+        color: #4caf50;
+        font-weight: bold;
+        font-size: 1.3em;
+        text-align: center;
+      }
+
+      .comparison-table .cross {
+        color: #e0e0e0;
+        font-weight: bold;
+        font-size: 1.3em;
+        text-align: center;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 40px 0;
+        margin: 40px 0;
+      }
+
+      .timeline:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: #667eea;
+      }
+
+      .timeline-item {
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .timeline-item:nth-child(odd) {
+        padding-right: 55%;
+      }
+
+      .timeline-item:nth-child(even) {
+        padding-left: 55%;
+      }
+
+      .timeline-content {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .timeline-content h4 {
+        margin-top: 0;
+        color: #667eea;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .stat-card .number {
+        font-size: 3em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .stat-card .label {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 60px;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .cta-section h2 {
+        color: white;
+        border: none;
+        font-size: 2.5em;
+      }
+
+      .cta-section p {
+        font-size: 1.3em;
+        margin-bottom: 40px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: white;
+        color: #667eea;
+        padding: 20px 50px;
+        font-size: 1.3em;
+        font-weight: bold;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      ul {
+        margin-left: 20px;
+        margin-bottom: 20px;
+      }
+
+      li {
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+
+      .page-break {
+        page-break-after: always;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .document {
+          box-shadow: none;
+        }
+
+        .feature-card,
+        .pricing-card {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="document">
+      <!-- Cover Page -->
+      <div class="cover-page">
+        <h1>Advanced Subscription & Billing System</h1>
+        <div class="subtitle">
+          Transforming Your Property Management Platform
+        </div>
+        <div class="tagline">
+          "Flexible Pricing. Seamless Payments. Unlimited Growth."
+        </div>
+
+        <div class="meta">
+          <p><strong>Prepared for:</strong> Project Stakeholders & Client</p>
+          <p><strong>Project:</strong> PMS Platform Enhancement</p>
+          <p><strong>Date:</strong> January 13, 2026</p>
+          <p>
+            <strong>Document Type:</strong> Business Proposal & Feature Overview
+          </p>
+        </div>
+      </div>
+
+      <!-- Executive Summary -->
+      <div class="executive-summary">
+        <h2>Executive Summary</h2>
+
+        <p style="font-size: 1.2em; line-height: 1.8">
+          We are proposing a comprehensive
+          <strong>Subscription and Billing Management System</strong> for
+          <strong>new features</strong>, starting with AI Analytics. This system
+          will enable you to monetize new capabilities with flexible pricing
+          plans, track usage-based billing, automate payment collection, and
+          scale your business effortlessly. Existing features will continue with
+          current pricing.
+        </p>
+
+        <div class="stats-grid" style="margin-top: 50px">
+          <div class="stat-card">
+            <div class="number">3</div>
+            <div class="label">Subscription Tiers</div>
+          </div>
+          <div class="stat-card">
+            <div class="number">100%</div>
+            <div class="label">Automated Billing</div>
+          </div>
+          <div class="stat-card">
+            <div class="number">∞</div>
+            <div class="label">Scalable Features</div>
+          </div>
+          <div class="stat-card">
+            <div class="number">24/7</div>
+            <div class="label">Payment Processing</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Challenge -->
+      <div class="content-section">
+        <h2>The Business Challenge</h2>
+
+        <p>
+          As your property management platform grows, you face several critical
+          challenges:
+        </p>
+
+        <div class="feature-grid" style="margin-top: 40px">
+          <div class="feature-card">
+            <div class="icon">⚠️</div>
+            <h4>Revenue Limitations</h4>
+            <p>
+              Current one-size-fits-all pricing leaves money on the table and
+              limits market reach.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📊</div>
+            <h4>Manual Billing</h4>
+            <p>
+              Time-consuming manual invoice generation and payment tracking
+              reduces efficiency.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h4>No Usage Control</h4>
+            <p>
+              Inability to track feature usage or implement usage-based pricing
+              models.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">💳</div>
+            <h4>Payment Friction</h4>
+            <p>
+              Manual payment collection leads to delayed payments and cash flow
+              issues.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📈</div>
+            <h4>Limited Scalability</h4>
+            <p>
+              Current system cannot support rapid customer growth or new feature
+              monetization.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h4>No Segmentation</h4>
+            <p>
+              Unable to offer different feature sets for different customer
+              segments.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- The Solution -->
+      <div class="content-section" style="background: #f8f9fa">
+        <h2>Our Solution: Smart Subscription System</h2>
+
+        <p style="font-size: 1.2em">
+          A comprehensive, automated subscription and billing platform that
+          gives you complete control over pricing, features, and revenue while
+          providing your customers with flexibility and transparency.
+        </p>
+
+        <div class="value-box" style="margin-top: 40px">
+          <h3 style="margin-top: 0">💡 Key Business Value</h3>
+          <ul style="font-size: 1.1em">
+            <li>
+              <strong>Increase Revenue:</strong> Monetize features individually
+              and capture more market segments
+            </li>
+            <li>
+              <strong>Reduce Costs:</strong> Eliminate manual billing and
+              payment collection processes
+            </li>
+            <li>
+              <strong>Improve Cash Flow:</strong> Automated payments and
+              recurring revenue predictability
+            </li>
+            <li>
+              <strong>Scale Faster:</strong> Onboard customers instantly without
+              billing bottlenecks
+            </li>
+            <li>
+              <strong>Enhance Retention:</strong> Flexible plans allow customers
+              to grow with you
+            </li>
+            <li>
+              <strong>Data-Driven Decisions:</strong> Usage analytics to
+              optimize pricing and features
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Core Features -->
+      <div class="content-section">
+        <h2>Core Features & Capabilities</h2>
+
+        <h3>1. Flexible Subscription Plans</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">📦</div>
+            <h4>Multiple Tiers</h4>
+            <ul>
+              <li>Essential Plan (Entry-level)</li>
+              <li>Pro Plan (Mid-market)</li>
+              <li>Enterprise Plan (Large-scale)</li>
+              <li>Custom Plans on demand</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🔄</div>
+            <h4>Billing Flexibility</h4>
+            <ul>
+              <li>Monthly billing cycles</li>
+              <li>Annual billing (with discounts)</li>
+              <li>Custom billing periods</li>
+              <li>Trial periods support</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">⬆️</div>
+            <h4>Easy Upgrades/Downgrades</h4>
+            <ul>
+              <li>Instant plan changes</li>
+              <li>Pro-rated billing</li>
+              <li>No service interruption</li>
+              <li>Transparent pricing</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>2. Modular Feature Management</h3>
+        <div class="highlight-box">
+          <h4>🎛️ À La Carte Feature System</h4>
+          <p>
+            <strong>Primary Focus:</strong> This system will be implemented for
+            <strong>new features</strong>, starting with AI Analytics. Existing
+            features remain in their current pricing model.
+          </p>
+          <p style="margin-top: 15px">
+            Customers can purchase and enable new features beyond their base
+            subscription plan:
+          </p>
+          <ul>
+            <li>
+              <strong>AI Analytics (NEW):</strong> Advanced reporting and
+              predictive insights - <em>Usage-based pricing</em>
+            </li>
+            <li>
+              <strong>Future New Features:</strong> As new modules are
+              developed, they will use this billing system
+            </li>
+            <li style="opacity: 0.7">
+              <em>Optional Future Phase:</em> Retrofit existing features
+              (Visitor Management, Broadcast, Services, Tasks)
+            </li>
+          </ul>
+        </div>
+
+        <h3>3. Intelligent Pricing Models</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">💰</div>
+            <h4>Flat-Rate Pricing</h4>
+            <ul>
+              <li>Fixed monthly/annual fee</li>
+              <li>Predictable costs</li>
+              <li>Unlimited usage within tier</li>
+              <li>Perfect for stable features</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📊</div>
+            <h4>Usage-Based Pricing</h4>
+            <ul>
+              <li>Pay only for what you use</li>
+              <li>Automatic usage tracking</li>
+              <li>Transparent billing</li>
+              <li>Ideal for variable usage</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h4>Hybrid Model</h4>
+            <ul>
+              <li>Base plan + usage charges</li>
+              <li>Included quotas</li>
+              <li>Overage billing</li>
+              <li>Maximum flexibility</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4. Automated Billing Engine</h3>
+        <div class="benefit-box">
+          <h4>⚙️ Set It and Forget It</h4>
+          <p>Our billing engine handles everything automatically:</p>
+          <ul>
+            <li>
+              <strong>Invoice Generation:</strong> Automatically creates
+              invoices on billing dates
+            </li>
+            <li>
+              <strong>Usage Calculation:</strong> Tracks and calculates metered
+              feature usage
+            </li>
+            <li>
+              <strong>Tax Handling:</strong> Automatic tax calculations based on
+              location
+            </li>
+            <li>
+              <strong>Payment Collection:</strong> Charges payment methods
+              automatically
+            </li>
+            <li>
+              <strong>Receipt Delivery:</strong> Sends invoices and receipts to
+              customers
+            </li>
+            <li>
+              <strong>Dunning Management:</strong> Handles failed payments
+              gracefully
+            </li>
+          </ul>
+        </div>
+
+        <h3>5. Payment Processing Integration</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">💳</div>
+            <h4>Multiple Payment Methods</h4>
+            <ul>
+              <li>Credit/Debit cards</li>
+              <li>Bank transfers</li>
+              <li>Digital wallets</li>
+              <li>Secure tokenization</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h4>Secure & Compliant</h4>
+            <ul>
+              <li>PCI DSS compliant</li>
+              <li>Encrypted transactions</li>
+              <li>Fraud prevention</li>
+              <li>3D Secure support</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🌍</div>
+            <h4>Global Ready</h4>
+            <ul>
+              <li>Multi-currency support</li>
+              <li>International payments</li>
+              <li>Local payment methods</li>
+              <li>Regional compliance</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>6. Customer Self-Service Portal</h3>
+        <div class="highlight-box">
+          <h4>👤 Empower Your Customers</h4>
+          <p>Give customers full control over their subscriptions:</p>
+          <ul>
+            <li>
+              <strong>View Current Plan:</strong> See active subscription and
+              features
+            </li>
+            <li><strong>Upgrade/Downgrade:</strong> Change plans instantly</li>
+            <li>
+              <strong>Manage Features:</strong> Enable or disable add-on
+              features
+            </li>
+            <li>
+              <strong>Usage Dashboard:</strong> Track feature usage in real-time
+            </li>
+            <li><strong>Invoice History:</strong> Access all past invoices</li>
+            <li>
+              <strong>Payment Methods:</strong> Update credit cards securely
+            </li>
+            <li><strong>Billing History:</strong> Complete payment records</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- Subscription Plans -->
+      <div
+        class="content-section"
+        style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)"
+      >
+        <h2>Proposed Subscription Plans</h2>
+
+        <div class="pricing-table">
+          <div class="pricing-card essential">
+            <div class="pricing-header">
+              <h3>Essential</h3>
+              <div class="price">$99</div>
+              <div class="period">per month</div>
+            </div>
+            <div class="pricing-body">
+              <ul>
+                <li>Up to 50 Properties</li>
+                <li>Up to 5 Users</li>
+                <li>Basic Reporting</li>
+                <li>Email Support</li>
+                <li>Mobile App Access</li>
+                <li>Document Storage (5GB)</li>
+                <li>Standard Integrations</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pricing-card pro featured">
+            <div class="pricing-header">
+              <h3>Pro</h3>
+              <div class="price">$249</div>
+              <div class="period">per month</div>
+            </div>
+            <div class="pricing-body">
+              <ul>
+                <li>Up to 200 Properties</li>
+                <li>Up to 20 Users</li>
+                <li>Advanced Analytics</li>
+                <li>Priority Support</li>
+                <li>Mobile + Web App</li>
+                <li>Document Storage (50GB)</li>
+                <li>All Integrations</li>
+                <li>Custom Branding</li>
+                <li>API Access</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pricing-card enterprise">
+            <div class="pricing-header">
+              <h3>Enterprise</h3>
+              <div class="price">Custom</div>
+              <div class="period">contact us</div>
+            </div>
+            <div class="pricing-body">
+              <ul>
+                <li>Unlimited Properties</li>
+                <li>Unlimited Users</li>
+                <li>AI-Powered Insights</li>
+                <li>24/7 Dedicated Support</li>
+                <li>White-Label Solution</li>
+                <li>Unlimited Storage</li>
+                <li>Custom Integrations</li>
+                <li>SLA Guarantee</li>
+                <li>Dedicated Account Manager</li>
+                <li>Custom Development</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="value-box" style="margin-top: 40px">
+          <h4>💰 Additional Revenue Streams</h4>
+          <p><strong>Add-On Features (À La Carte Pricing):</strong></p>
+          <ul>
+            <li>
+              <strong>AI Analytics:</strong> $0.10 per API call (100 free
+              calls/month included)
+            </li>
+            <li>
+              <strong>Visitor Management:</strong> $0.05 per check-in (500
+              free/month included)
+            </li>
+            <li>
+              <strong>Broadcast Messaging:</strong> $0.02 per message (1,000
+              free/month included)
+            </li>
+            <li><strong>Task Management:</strong> $29/month flat rate</li>
+            <li><strong>Service Requests:</strong> $49/month flat rate</li>
+            <li>
+              <strong>Custom Integrations:</strong> One-time setup fee + monthly
+              maintenance
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature Comparison -->
+      <div class="content-section">
+        <h2>Feature Comparison Matrix</h2>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th style="text-align: center">Essential</th>
+              <th style="text-align: center">Pro</th>
+              <th style="text-align: center">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core Platform</strong></td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Property Management</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Contract Management</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Basic Reporting</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td><strong>Advanced Features</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Advanced Analytics</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>AI-Powered Insights</td>
+              <td class="cross">✗</td>
+              <td>Add-on</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Custom Branding</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>White-Label</td>
+              <td class="cross">✗</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td><strong>Integrations</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Standard Integrations</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>API Access</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Custom Integrations</td>
+              <td class="cross">✗</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td><strong>Support</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Email Support</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Priority Support</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>24/7 Support</td>
+              <td class="cross">✗</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Dedicated Account Manager</td>
+              <td class="cross">✗</td>
+              <td class="cross">✗</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td><strong>Capacity</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Properties</td>
+              <td>Up to 50</td>
+              <td>Up to 200</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td>Users</td>
+              <td>Up to 5</td>
+              <td>Up to 20</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td>Storage</td>
+              <td>5 GB</td>
+              <td>50 GB</td>
+              <td>Unlimited</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-break"></div>
+
+      <!-- Benefits -->
+      <div class="content-section" style="background: #f8f9fa">
+        <h2>Business Benefits</h2>
+
+        <h3>For Your Business</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">📈</div>
+            <h4>Revenue Growth</h4>
+            <ul>
+              <li>Multiple revenue streams</li>
+              <li>Upsell opportunities</li>
+              <li>Price optimization</li>
+              <li>Market expansion</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h4>Operational Efficiency</h4>
+            <ul>
+              <li>Automated billing</li>
+              <li>Reduced manual work</li>
+              <li>Faster onboarding</li>
+              <li>Lower admin costs</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🎯</div>
+            <h4>Better Insights</h4>
+            <ul>
+              <li>Usage analytics</li>
+              <li>Revenue forecasting</li>
+              <li>Customer behavior</li>
+              <li>Feature performance</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🚀</div>
+            <h4>Competitive Advantage</h4>
+            <ul>
+              <li>Modern pricing model</li>
+              <li>Flexible offerings</li>
+              <li>Better positioning</li>
+              <li>Market differentiation</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">💰</div>
+            <h4>Predictable Cash Flow</h4>
+            <ul>
+              <li>Recurring revenue</li>
+              <li>Automated collection</li>
+              <li>Reduced churn</li>
+              <li>Better forecasting</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🌐</div>
+            <h4>Global Scalability</h4>
+            <ul>
+              <li>Multi-currency</li>
+              <li>International payments</li>
+              <li>No geographic limits</li>
+              <li>24/7 automation</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>For Your Customers</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">💡</div>
+            <h4>Flexibility</h4>
+            <ul>
+              <li>Choose what they need</li>
+              <li>Pay for what they use</li>
+              <li>Scale up or down</li>
+              <li>No long-term lock-in</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">🔍</div>
+            <h4>Transparency</h4>
+            <ul>
+              <li>Clear pricing</li>
+              <li>Detailed invoices</li>
+              <li>Usage visibility</li>
+              <li>No hidden fees</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">⚙️</div>
+            <h4>Control</h4>
+            <ul>
+              <li>Self-service portal</li>
+              <li>Instant changes</li>
+              <li>Feature management</li>
+              <li>Payment control</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Mitigation -->
+      <div class="content-section">
+        <h2>Risk Mitigation & Success Factors</h2>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h4>Technical Risks</h4>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+              <li>Proven technology stack</li>
+              <li>Phased implementation</li>
+              <li>Comprehensive testing</li>
+              <li>Fallback mechanisms</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">💳</div>
+            <h4>Payment Security</h4>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+              <li>PCI DSS compliance</li>
+              <li>Tokenized payments</li>
+              <li>Encrypted data</li>
+              <li>Regular audits</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">👥</div>
+            <h4>User Adoption</h4>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+              <li>Intuitive interface</li>
+              <li>Migration support</li>
+              <li>Training materials</li>
+              <li>Dedicated support</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon">📊</div>
+            <h4>Data Migration</h4>
+            <p><strong>Mitigation:</strong></p>
+            <ul>
+              <li>Automated tools</li>
+              <li>Data validation</li>
+              <li>Rollback capability</li>
+              <li>Parallel running</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          padding: 40px 60px;
+          background: #2c3e50;
+          color: white;
+          text-align: center;
+        "
+      >
+        <p style="font-size: 1.1em; margin-bottom: 10px">
+          <strong
+            >Property Management System - Subscription & Billing Feature</strong
+          >
+        </p>
+        <p style="opacity: 0.8">
+          Business Proposal | January 13, 2026 | Version 1.0
+        </p>
+        <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.7">
+          Confidential & Proprietary Information
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
